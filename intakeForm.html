@@ -1,0 +1,640 @@
+<template>
+  <!-- header component -->
+  <header>
+    <div class="header-grid">
+      <div >
+        <img src={imgSrc} />
+      </div>
+      <div >
+        <h1>Clearinghouse Intake Form</h1>
+      </div>
+      <div ></div>
+    </div>
+  </header>
+
+  <!-- Section 1 Agency Information -->
+  <div class="section-header">AGENCY INFORMATION</div>
+  <div class="section-body">
+    <div class="form-grid">
+
+      <div class="form-group">
+        <lightning-input label="Agency Name" onchange={handleChange} name="agencyName" value="" required>
+        </lightning-input>
+      </div>
+
+      <div class="form-group">
+        <lightning-input label="DBA Name(if any)" onchange={handleChange} name="dbaName" value=""></lightning-input>
+      </div>
+
+      <div class="form-group">
+        <lightning-input label="Federal ID #" onchange={handleChange} name="federalId" value="" required max-length="9" type="number" >
+        </lightning-input>
+      </div>
+
+      <div class="form-group">
+        <lightning-combobox name="agencyType" label="Agency is a/an" value={value} placeholder="Select an option"
+          options={options} onchange={handleChange} required>
+        </lightning-combobox>
+      </div>
+
+      <div class="form-group">
+        <lightning-input label="Year agency first established" name="yearOfEstablished" onchange={handleChange}>
+        </lightning-input>
+      </div>
+
+      <div class="form-group">
+        <lightning-combobox name="haveMarketingPlan" label="Does your agency have a marketing plan?" value={value}
+          placeholder="Select an option" options={optionYNNA} onchange={handleChoices} required>
+        </lightning-combobox>
+      </div>
+
+      <div class="form-group full-width" lwc:if={isExplain}>
+        <lightning-textarea label="If yes, please explain your marketing plan" value={description}
+          placeholder="Enter details..." onchange={handleChange} name="explainMarketingPlan" required>
+        </lightning-textarea>
+      </div>
+
+      <div class="form-group">
+        <lightning-input label="Formal(exact) IRS corporate name (if different from above)" name="irsCorporateName"
+          onchange={handleChange}></lightning-input>
+      </div>
+
+      <div class="form-group">
+        <lightning-combobox name="aiInsuranceGroup" label="Has the agency ever been appointed with AI Insurance Group?"
+          value={value1} placeholder="Select an option" options={optionYNNA} onchange={handleChoices} required>
+        </lightning-combobox>
+      </div>
+
+      <div class="form-group" lwc:if={priorAmerican}>
+        <lightning-input label="Prior American Integrity Agent Code(if applicable)"
+          name="priorAmericanIntegrityAgentCode" onchange={handleChange}></lightning-input>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2 Contact Information-->
+  <div class="section-header">
+    Contact Information
+  </div>
+  <div class="section-body">
+    <div class="form-grid">
+
+      <div class="form-group">
+        <lightning-input label="Phone" name='phone' type="tel" onchange={handleChange}></lightning-input>
+      </div>
+      <div class="form-group">
+        <lightning-input label="FAX" name='fax' onchange={handleChange}></lightning-input>
+      </div>
+      <div class="form-group">
+        <lightning-input label="Email" name='email' onchange={handleChange}></lightning-input>
+      </div>
+      <div class="form-group">
+        <lightning-input label="Website" name='website' placeholder="https://..." onchange={handleChange}>
+        </lightning-input>
+      </div>
+
+    </div>
+  </div>
+  <!-- Section 3 Location & Mailing Addresses-->
+  <div class="section-header">
+    LOCATION & MAILING ADDRESSES
+  </div>
+  <div class="section-body" style="margin-bottom:20px;">
+    <div class="panel-title">
+      Street Address (dec page address)
+    </div>
+    <div class="address-panel">
+      <div class="form-grid" style="margin-bottom: 15px;">
+        <div class="form-group">
+          <lightning-input label="Street" name="street" onchange={handleChange} required></lightning-input>
+        </div>
+        <div class="form-group">
+          <lightning-input label="City" name="city" onchange={handleChange} required></lightning-input>
+        </div>
+        <div class="form-group">
+          <lightning-combobox label="State" name="state" options={states} onchange={handleChange} required>
+          </lightning-combobox>
+        </div>
+        <div class="form-group">
+          <lightning-input label="Zip" name="zip" onchange={handleChange} required></lightning-input>
+        </div>
+        <div class="form-group">
+          <lightning-combobox label="Country" name="country" options={countries} onchange={handleChange} required>
+          </lightning-combobox>
+        </div>
+        <div class="form-group">
+          <lightning-combobox label="Describe Primary Location" name="primaryLocation" options={primaryLocations}
+            onchange={handleChange} required></lightning-combobox>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-row">
+
+      <!-- Billing Address -->
+      <div class="address-panel">
+        <div class="panel-title">Billing Address</div>
+
+        <div class="full-width">
+          <div class="form-group">
+            <lightning-input label="Street" name="billingAddressStreet" onchange={handleChange} required>
+            </lightning-input>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <lightning-input label="City" name="billingAddressCity" onchange={handleChange}></lightning-input>
+            </div>
+            <div class="form-group">
+              <lightning-combobox label="State" name="billingAddressState" options={states} onchange={handleChange}
+                required></lightning-combobox>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <lightning-input label="Zip" name="billingAddressZip" onchange={handleChange} required></lightning-input>
+            </div>
+            <div class="form-group">
+              <lightning-combobox label="Country" name="billingAddressCountry" options={countries}
+                onchange={handleChange} required></lightning-combobox>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mailing Address -->
+      <div class="address-panel">
+        <div class="panel-title">Mailing Address (Dec Page)</div>
+
+        <div class="full-width">
+          <div class="form-group">
+            <lightning-input label="Street" name="mailingAddressStreet" onchange={handleChange} required>
+            </lightning-input>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <lightning-input label="City" name="mailingAddressCity" onchange={handleChange}></lightning-input>
+            </div>
+            <div class="form-group">
+              <lightning-combobox label="State" name="mailingAddressState" options={states} onchange={handleChange}
+                required></lightning-combobox>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <lightning-input label="Zip" name="mailingAddressZip" onchange={handleChange} required></lightning-input>
+            </div>
+            <div class="form-group">
+              <lightning-combobox label="Country" name="mailingAddressCountry" options={countries}
+                onchange={handleChange} required></lightning-combobox>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+  <!-- Section 4 Additional Agency Information-->
+  <div class="section-header">
+    ADDITIONAL AGENCY INFORMATION
+  </div>
+  <div class="section-body">
+    <div class="form-grid-2">
+      <div class="form-group">
+        <lightning-combobox label="Do you own the book of business?" name="ownBookOfBusiness" options={optionYN}
+          onchange={handleChange} required></lightning-combobox>
+      </div>
+      <div class="form-group">
+        <lightning-input label="How many total employees work for the agency?" name="totalEmployee"
+          onchange={handleChange}></lightning-input>
+      </div>
+      <div class="form-group">
+        <lightning-input label="Any other languages spoken in this agency:" name="otherLanguages"
+          onchange={handleChange}></lightning-input>
+      </div>
+      <div class="form-group">
+        <lightning-input label="# of locations" name="noOfLocations" onchange={handleChange}></lightning-input>
+      </div>
+      <div class="form-group">
+        <lightning-combobox label="Does your E&O cover all locations" name="coverAllLocations" options={optionYN}
+          onchange={handleChange} required></lightning-combobox>
+      </div>
+      <div class="form-group">
+        <lightning-textarea label="If other agency locations, please list name(s) and address(es) here:"
+          name="otherAgencyLocations" onchange={handleChange}></lightning-textarea>
+      </div>
+      <div class="form-group">
+        <lightning-input label="What counties do you primarily write in?" name="primaryCountries"
+          onchange={handleChange}></lightning-input>
+      </div>
+      <div class="form-group">
+        <lightning-combobox label="Do you write business in any other states?" name="businessInOTherStates"
+          options={optionYN} onchange={handleChange} required></lightning-combobox>
+      </div>
+
+      <!-- heading: Within the last 5 years, has any of the following occured? -->
+
+      <div class="full-width">
+        <div class="panel-title">
+          Within the last 5 years, has any of the following occured?
+        </div>
+      </div>
+
+      <div class="form-group">
+        <lightning-combobox label="Change in Ownership?" name="changeInOwnership" options={optionYN}
+          onchange={handleChange} required></lightning-combobox>
+      </div>
+
+      <div class="form-group">
+        <lightning-input type="date" label="If yes, date of change" name="changeDateOfOwnership"
+          onchange={handleChange}>
+        </lightning-input>
+      </div>
+
+      <div class="form-group">
+        <lightning-combobox label="Change in Agency Name?" name="changeInAgencyName" options={optionYN}
+          onchange={handleChange} required></lightning-combobox>
+      </div>
+
+      <div class="form-group">
+        <lightning-input type="date" label="If yes, date of change" name="changeDateOfAgency" onchange={handleChange}>
+        </lightning-input>
+      </div>
+
+      <div class="form-group">
+        <lightning-combobox label="Merger with or purchase of another agency?" name="purchaseAgency" options={optionYN}
+          onchange={handleChange} required></lightning-combobox>
+      </div>
+
+      <div class="form-group">
+        <lightning-input type="date" label="If yes, date of change" name="purchaseAgencyDate" onchange={handleChange}>
+        </lightning-input>
+      </div>
+
+      <div class="full-width">
+        <lightning-textarea label="Please explain any 'yes' answers" name="yesComment" onchange={handleChange}>
+        </lightning-textarea>
+      </div>
+
+      <div class="full-width">
+        <div class="panel-title">
+          Agency Operations & Systems
+        </div>
+      </div>
+
+      <div class="form-group">
+        <lightning-combobox label="Which agency management system do you use?" name="agencyNameUsed" options={optionYN}
+          onchange={handleChange} required></lightning-combobox>
+      </div>
+      <div class="form-group">
+
+      </div>
+      <div class="form-group">
+        <lightning-combobox
+          label="Do you conduct any additional business within the agency (example: Mortgage Loans, Real Estate, etc)?"
+          name="additionalBusiness" options={optionYN} onchange={handleChange} required></lightning-combobox>
+      </div>
+
+      <div class="form-group">
+        <lightning-textarea label="If yes, please explain" name="additionalBusinessComment" onchange={handleChange}>
+        </lightning-textarea>
+      </div>
+
+      <div class="form-group">
+        <lightning-combobox
+          label="Has any company terminated your agency or curtailed your volume, class of business, or binding authority?"
+          name="hasAnyCompanyTerminatedAgency" options={optionYN} onchange={handleChange} required></lightning-combobox>
+      </div>
+
+      <div class="form-group">
+        <lightning-input type="date" label="Date of termination" name="hasAnyCompanyTerminatedAgencyTerminationDate"
+          onchange={handleChange}>
+        </lightning-input>
+      </div>
+
+      <div class="form-group">
+        <lightning-textarea label="If yes, please explain" name="hasAnyCompanyTerminatedAgencyComment"
+          onchange={handleChange}>
+        </lightning-textarea>
+      </div>
+
+      <div class="form-group">
+
+      </div>
+      <div class="form-group">
+        <lightning-combobox label="Do you use download services through IVANS?" name="useDownloadServices"
+          options={optionYN} onchange={handleChange} required></lightning-combobox>
+      </div>
+      <div class="form-group">
+        <lightning-input type="date" label="Date of termination" name="useDownloadServicesDate" onchange={handleChange}>
+        </lightning-input>
+      </div>
+      <div class="form-group">
+        <lightning-textarea label="If yes, please explain" name="useDownloadServicesDateComment"
+          onchange={handleChange}>
+        </lightning-textarea>
+      </div>
+
+    </div>
+  </div>
+  <!-- Section 5 Key Personnel-->
+  <div class="section-header">
+    KEY PERSONNEL
+  </div>
+  <div class="section-body">
+    <lightning-card>
+
+      <div class="header-personnel">
+        <div class="personnel-title">
+          Appointed Producers
+        </div>
+        <lightning-button label="New Producer" icon-name="utility:add" onclick={openProducerModal}></lightning-button>
+
+        <!-- New Producer Modal Start -->
+        <template if:true={isProducerModalOpen}>
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <!-- Header -->
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">New Producer</h2>
+                </header>
+
+                <!-- Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+                  
+                  <lightning-input label="First Name" name="fName" onchange={handleProducerChange} class="producerField" ></lightning-input>
+                  <lightning-input label="Last Name" name="lName" onchange={handleProducerChange} class="producerField" ></lightning-input>
+                  <lightning-input label="Email" name="email" onchange={handleProducerChange} class="producerField" required ></lightning-input>
+                  <!-- <lightning-input type="date" label="Birthday Month" name="dob" onchange={handleProducerChange} ></lightning-input> -->
+                   <!-- <lightning-combobox
+                    name="dob"
+                    label="Birthday Month"
+                    value={selectedValue}
+                    placeholder="Select Agent Type"
+                    options={months}
+                    onchange={handleChange}
+                   ></lightning-combobox> -->
+                   <lightning-combobox
+                    name="dob"
+                    label="Birthday Month"
+                    options={months}
+                    onchange={handleProducerChange}
+                    class="producerField" >
+                  </lightning-combobox>
+                  <lightning-input label="Agent Type" name="agentType" onchange={handleProducerChange} class="producerField" ></lightning-input>
+                  <!-- <lightning-input label="Licensed States" name="licensedState" onchange={handleProducerChange} ></lightning-input> -->
+                  <lightning-combobox label="Licensed States" name="licensedState" options={states} onchange={handleProducerChange} class="producerField"  required>
+          </lightning-combobox>
+                  
+                </div>
+
+                <!-- Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={closeProducerModal}></lightning-button>
+                    <lightning-button variant="brand" label="Save" onclick={handleSaveProducerClick}></lightning-button>
+                </footer>
+
+            </div>
+        </section>
+
+        <!-- Backdrop -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+        <!-- New Producer Modal End -->
+
+      </div>
+      <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+        <thead>
+          <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Birthday Month</th>
+            <th>Agent Type</th>
+            <th>Licensed States</th>
+            <th>Edit</th>
+            <th>Remove</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template for:each={producers} for:item="item" for:index="index">
+            <tr key={item.id}>
+              <td>{item.firstName}</td>
+              <td>{item.lastName}</td>
+              <td>{item.email}</td>
+              <td>{item.month}</td>
+              <td>
+                <span class="badge">{item.agentType}</span>
+              </td>
+              <td>{item.states}</td>
+              <td>
+                <lightning-button-icon icon-name="utility:edit" data-action="producerEdit" onclick={handleEdit} data-index={index}>
+                </lightning-button-icon>
+              </td>
+              <td>
+                <lightning-button-icon icon-name="utility:delete"  data-action="producerDelete" onclick={handleDelete} data-index={index}>
+                </lightning-button-icon>
+              </td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+
+
+      <div class="header-personnel" style="margin-top: 20px;">
+        <div class="personnel-title">
+          Agency Staff - For Communication Only
+        </div>
+        <lightning-button label="New Staff" icon-name="utility:add" onclick={openStaffModal}></lightning-button>
+
+        <!-- New Staff Modal Start -->
+        <template if:true={isStaffModalOpen}>
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <!-- Header -->
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">New Staff</h2>
+                </header>
+
+                <!-- Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+                  
+                  <lightning-input label="First Name" name="fName" onchange={handleStaffChange} ></lightning-input>
+                  <lightning-input label="Last Name" name="lName" onchange={handleStaffChange} ></lightning-input>
+                  <lightning-input label="Email" name="email" onchange={handleStaffChange} required ></lightning-input>
+                  <!-- <lightning-input type="date" label="Birthday Month" name="dob" onchange={handleStaffChange} ></lightning-input> -->
+                  <lightning-combobox
+                    name="dob"
+                    label="Birthday Month"
+                    options={months}
+                    onchange={handleStaffChange}>
+                  </lightning-combobox>
+                  
+                  <lightning-input label="Agent Type" name="agentType" onchange={handleStaffChange} ></lightning-input>
+                  
+                  
+                </div>
+
+                <!-- Footer -->
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={closeStaffModal}></lightning-button>
+                    <lightning-button variant="brand" label="Save" onclick={handleSaveStaffClick}></lightning-button>
+                </footer>
+
+            </div>
+        </section>
+
+        <!-- Backdrop -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+        <!-- New Staff Modal End -->
+
+      </div>
+      <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+        <thead>
+          <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Birthday Month</th>
+            <th>Agent Type</th>
+            <th>Edit</th>
+            <th>Remove</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template for:each={producersStaff} for:item="item" for:index="index">
+            <tr key={item.id}>
+              <td>{item.firstName}</td>
+              <td>{item.lastName}</td>
+              <td>{item.email}</td>
+              <td>{item.month}</td>
+              <td>
+                <span class="badge">{item.agentType}</span>
+              </td>
+              <td>
+                <lightning-button-icon icon-name="utility:edit" data-action="staffEdit" onclick={handleEdit} data-index={index}>
+                </lightning-button-icon>
+              </td>
+              <td>
+                <lightning-button-icon icon-name="utility:delete"  data-action="staffDelete" onclick={handleStaffDelete} data-index={index}>
+                </lightning-button-icon>
+              </td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+
+
+    </lightning-card>
+  </div>
+
+  <!-- Section 6 Business & Production-->
+  <div class="section-header">
+    BUSINESS & PRODUCTION
+  </div>
+  <div class="section-body">
+
+    <div class="header-personnel" style="margin-top: 20px;">
+      <div>
+        <div class="personnel-title">
+          Companies Represented by Agency
+
+        </div>
+        <p>Please provide the names of companies with whom you are contracted to write residential property Business
+          (HO6, HO4, DP1, DP1 Vacant, DP3, Watercraft, Golf Cart, Umbrella, High Value Homes)</p>
+      </div>
+      <lightning-button label="New Staff" icon-name="utility:add" onclick={handleNew}></lightning-button>
+
+    </div>
+    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+      <thead>
+        <tr>
+          <th>Residential Property Company/Carrier</th>
+          <th>Approx Current Loss Ratio with this Company</th>
+          <th>Approx Total Written Premium</th>
+          <th>State</th>
+          <th>Edit</th>
+          <th>Remove</th>
+        </tr>
+      </thead>
+      <tbody>
+        <template for:each={companyRepresentedByAgency} for:item="item" for:index="index">
+          <tr key={item.id}>
+            <td>{item.residentalProperty}</td>
+            <td>{item.lossRatio}%</td>
+            <td>${item.totalPremium}</td>
+            <td> {item.state}</td>
+            <td>
+              <lightning-button-icon icon-name="utility:edit" onclick={handleEdit} data-index={index}>
+              </lightning-button-icon>
+            </td>
+            <td>
+              <lightning-button-icon icon-name="utility:delete" onclick={handleDelete} data-index={index}>
+              </lightning-button-icon>
+            </td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+
+    <lightning-card title="Production">
+      <p class="note">If a product does not apply to you please add enter "0".</p>
+
+      <div class="table-container">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>HO3</th>
+              <th>New Construction (0-5 years old) home policies</th>
+              <th>HO4</th>
+              <th>HO6</th>
+              <th>Vacant</th>
+              <th>DP1</th>
+              <th>DP3</th>
+              <th>Short Term Rental Policies</th>
+              <th>MH</th>
+              <th>Umbrella</th>
+              <th>High Value Homes ($750k+ Cov A)</th>
+              <th>Boat/Jet Skis</th>
+              <th>Golf Cart</th>
+              <th>Flood Policies</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td class="row-label">Average policies per month</td>
+
+              <template for:each={fields} for:item="field">
+                <td key={field.name}>
+                  <lightning-input type="number" value={field.value} data-name={field.name} onchange={handleChange}
+                    variant="label-hidden">
+                  </lightning-input>
+                </td>
+              </template>
+
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </lightning-card>
+
+  </div>
+  <!-- Section 7 Comment-->
+  <div class="section-body" style="border-top: 1px solid #6d8df7;">
+    <lightning-textarea label="Comments / Additional Information" name="comment" onchange={handleChange}>
+    </lightning-textarea>
+  </div>
+  <!-- Button -->
+  <div class="button-container">
+    <button type="submit" class="submit-btn" onclick={handleSubmit}>Submit Form</button>
+  </div>
+</template>
